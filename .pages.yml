@@ -1,0 +1,99 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: Contenu du site Simply
+    type: file
+    path: contenu.json
+    fields:
+      - { name: nom, label: Nom de la box, type: string }
+      - { name: accroche, label: Petite ligne au-dessus du titre, type: string }
+      - { name: slogan, label: Grand titre, type: string }
+      - { name: intro, label: Texte d'accueil, type: text }
+      - { name: texte_reservation, label: Texte du bandeau Réserver, type: string }
+      - { name: lien_resawod, label: Lien réservation en ligne RESAWOD, type: string }
+      - { name: lien_app_iphone, label: Lien appli RESAWOD iPhone, type: string }
+      - { name: lien_app_android, label: Lien appli RESAWOD Android, type: string }
+      - { name: photo_accueil, label: Photo d'accueil, type: image }
+      - name: disciplines
+        label: Disciplines
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Nom, type: string }
+          - { name: categorie, label: Petite étiquette, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: principale, label: "Discipline phare (grande carte)", type: boolean }
+      - name: niveaux
+        label: Niveaux
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Niveau, type: string }
+          - { name: description, label: Description, type: text }
+      - { name: planning_note, label: Note sous le planning, type: string }
+      - name: planning
+        label: Planning
+        type: object
+        list: true
+        fields:
+          - { name: jour, label: Jour, type: string }
+          - name: cours
+            label: Cours du jour
+            type: object
+            list: true
+            fields:
+              - { name: heure, label: "Heure (ex. 18:00)", type: string }
+              - { name: cours, label: Cours, type: string }
+      - { name: tarifs_note, label: Note des tarifs, type: string }
+      - name: tarifs
+        label: Tarifs
+        type: object
+        list: true
+        fields:
+          - { name: formule, label: Formule, type: string }
+          - { name: prix, label: "Prix (ex. 89 € / mois)", type: string }
+          - { name: detail, label: Détail, type: string }
+          - { name: mis_en_avant, label: "Mettre en avant (fond jaune)", type: boolean }
+      - name: coachs
+        label: Coachs
+        type: object
+        list: true
+        fields:
+          - { name: prenom, label: Prénom, type: string }
+          - { name: specialite, label: Spécialités, type: string }
+          - { name: photo, label: Photo, type: image }
+      - { name: boutique_note, label: Texte d'intro de la boutique, type: string }
+      - name: boutique
+        label: Boutique (produits)
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Nom du produit, type: string }
+          - { name: categorie, label: "Catégorie (ex. Nutrition)", type: string }
+          - { name: description, label: Description, type: text }
+          - { name: prix, label: "Prix (ex. 39 €)", type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: lien_achat, label: "Lien pour commander (facultatif : WhatsApp, Instagram, lien de paiement)", type: string }
+      - name: faq
+        label: Questions fréquentes
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: reponse, label: Réponse, type: text }
+      - { name: adresse, label: Adresse, type: string }
+      - { name: lien_itineraire, label: Lien Google Maps, type: string }
+      - name: horaires
+        label: Horaires d'ouverture
+        type: object
+        list: true
+        fields:
+          - { name: jours, label: Jours, type: string }
+          - { name: heures, label: Heures, type: string }
+      - { name: telephone, label: Téléphone, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: instagram, label: Lien Instagram, type: string }
+      - { name: facebook, label: Lien Facebook, type: string }

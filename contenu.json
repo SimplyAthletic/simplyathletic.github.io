@@ -1,0 +1,286 @@
+{
+  "nom": "Simply",
+  "accroche": "CrossFit · HYROX · Guadeloupe",
+  "slogan": "CrossFit et HYROX, simplement ensemble",
+  "intro": "Une box où l'on s'entraîne sérieusement, dans une ambiance chaleureuse. Des cours encadrés, ouverts à tous les niveaux. Du premier jour à la ligne de départ, tu avances avec un coach et l'énergie du groupe.",
+  "texte_reservation": "Réserve en ligne ou sur l'appli gratuite RESAWOD (cherche « Simply Athletic »).",
+  "lien_resawod": "https://social.resawod.com/fr/box/simply-athletic/reserver",
+  "lien_app_iphone": "https://apps.apple.com/fr/app/resawod/id925337499",
+  "lien_app_android": "https://play.google.com/store/search?q=resawod&c=apps",
+  "photo_accueil": "",
+  "disciplines": [
+    {
+      "nom": "CrossFit",
+      "categorie": "Force · cardio · technique",
+      "description": "Haltérophilie, gymnastique et cardio dans des séances variées. Échauffement, travail technique puis WOD du jour, adapté à ton niveau par le coach.",
+      "principale": true
+    },
+    {
+      "nom": "HYROX",
+      "categorie": "8 km de course · 8 stations",
+      "description": "Course à pied entrecoupée de stations : ergomètres, sled, wall balls… Pour débuter comme pour viser un chrono.",
+      "principale": true
+    },
+    {
+      "nom": "Yoga",
+      "categorie": "Récupération",
+      "description": "Souplesse, respiration et retour au calme. Le complément idéal des séances intenses.",
+      "principale": false
+    },
+    {
+      "nom": "Mobilité",
+      "categorie": "Prévention",
+      "description": "Gagner en amplitude, mieux bouger et limiter les blessures.",
+      "principale": false
+    },
+    {
+      "nom": "Renfo gym",
+      "categorie": "Renforcement",
+      "description": "Renforcement musculaire et gainage, au poids du corps ou avec du petit matériel.",
+      "principale": false
+    },
+    {
+      "nom": "Tabata",
+      "categorie": "20 s effort · 10 s repos",
+      "description": "Intervalles courts et intenses, pour un maximum d'effet en peu de temps.",
+      "principale": false
+    }
+  ],
+  "niveaux": [
+    {
+      "nom": "Débutant",
+      "description": "Une séance découverte et des mouvements expliqués pas à pas."
+    },
+    {
+      "nom": "Intermédiaire",
+      "description": "Une progression suivie par les coachs pour continuer à avancer."
+    },
+    {
+      "nom": "Confirmé",
+      "description": "Une préparation compétition et des objectifs chiffrés, définis ensemble."
+    }
+  ],
+  "planning_note": "Exemple de planning, à compléter. Les places disponibles en temps réel sont sur l'appli RESAWOD.",
+  "planning": [
+    {
+      "jour": "Lundi",
+      "cours": [
+        {
+          "heure": "06:00",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "12:15",
+          "cours": "Tabata"
+        },
+        {
+          "heure": "18:00",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "19:15",
+          "cours": "HYROX"
+        }
+      ]
+    },
+    {
+      "jour": "Mardi",
+      "cours": [
+        {
+          "heure": "06:00",
+          "cours": "HYROX"
+        },
+        {
+          "heure": "12:15",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "18:00",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "19:15",
+          "cours": "Yoga"
+        }
+      ]
+    },
+    {
+      "jour": "Mercredi",
+      "cours": [
+        {
+          "heure": "06:00",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "12:15",
+          "cours": "Renfo gym"
+        },
+        {
+          "heure": "18:00",
+          "cours": "HYROX"
+        },
+        {
+          "heure": "19:15",
+          "cours": "Mobilité"
+        }
+      ]
+    },
+    {
+      "jour": "Jeudi",
+      "cours": [
+        {
+          "heure": "06:00",
+          "cours": "HYROX"
+        },
+        {
+          "heure": "12:15",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "18:00",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "19:15",
+          "cours": "Tabata"
+        }
+      ]
+    },
+    {
+      "jour": "Vendredi",
+      "cours": [
+        {
+          "heure": "06:00",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "12:15",
+          "cours": "Tabata"
+        },
+        {
+          "heure": "18:00",
+          "cours": "HYROX"
+        }
+      ]
+    },
+    {
+      "jour": "Samedi",
+      "cours": [
+        {
+          "heure": "08:30",
+          "cours": "CrossFit"
+        },
+        {
+          "heure": "10:00",
+          "cours": "Yoga"
+        }
+      ]
+    }
+  ],
+  "tarifs_note": "Prix et conditions à compléter. Inscription et paiement sur RESAWOD ou à l'accueil.",
+  "tarifs": [
+    {
+      "formule": "Séance d'essai",
+      "prix": "À compléter",
+      "detail": "Pour découvrir la box avec un coach",
+      "mis_en_avant": false
+    },
+    {
+      "formule": "Illimité",
+      "prix": "À compléter",
+      "detail": "Toutes les disciplines, tous les créneaux",
+      "mis_en_avant": true
+    },
+    {
+      "formule": "Carte 10 séances",
+      "prix": "À compléter",
+      "detail": "À ton rythme, sans engagement",
+      "mis_en_avant": false
+    }
+  ],
+  "coachs": [
+    {
+      "prenom": "Prénom du coach (À compléter)",
+      "specialite": "CrossFit · HYROX",
+      "photo": ""
+    },
+    {
+      "prenom": "Prénom du coach (À compléter)",
+      "specialite": "Yoga · Mobilité",
+      "photo": ""
+    }
+  ],
+  "boutique_note": "Protéines, accessoires et textile Simply. Retrait à l'accueil de la box. (Produits et prix : À compléter)",
+  "boutique": [
+    {
+      "nom": "Whey protéine",
+      "categorie": "Nutrition",
+      "description": "Protéine en poudre pour la récupération après l'entraînement. Arôme : À compléter",
+      "prix": "À compléter",
+      "photo": "",
+      "lien_achat": ""
+    },
+    {
+      "nom": "Barres protéinées",
+      "categorie": "Nutrition",
+      "description": "L'en-cas pratique avant ou après la séance.",
+      "prix": "À compléter",
+      "photo": "",
+      "lien_achat": ""
+    },
+    {
+      "nom": "Magnésie",
+      "categorie": "Accessoires",
+      "description": "Pour une meilleure prise à la barre et aux anneaux.",
+      "prix": "À compléter",
+      "photo": "",
+      "lien_achat": ""
+    },
+    {
+      "nom": "T-shirt Simply",
+      "categorie": "Textile",
+      "description": "Le t-shirt de la box. Tailles : À compléter",
+      "prix": "À compléter",
+      "photo": "",
+      "lien_achat": ""
+    }
+  ],
+  "faq": [
+    {
+      "question": "Faut-il être sportif pour commencer ?",
+      "reponse": "Non. Les débutants sont les bienvenus. Les mouvements sont expliqués et adaptés à ton niveau par le coach."
+    },
+    {
+      "question": "Quel matériel apporter ?",
+      "reponse": "Une tenue dans laquelle tu bouges facilement, des chaussures de sport propres et une gourde."
+    },
+    {
+      "question": "Comment réserver ou annuler un cours ?",
+      "reponse": "Tout se fait sur l'application RESAWOD. Délai d'annulation : À compléter."
+    },
+    {
+      "question": "Peut-on faire CrossFit et HYROX avec le même abonnement ?",
+      "reponse": "À compléter."
+    }
+  ],
+  "adresse": "Village de Jarry, 97122 Baie-Mahault",
+  "lien_itineraire": "https://www.google.com/maps/search/?api=1&query=Simply+Athletic+Village+de+Jarry+Baie-Mahault",
+  "horaires": [
+    {
+      "jours": "Lundi – vendredi",
+      "heures": "À compléter"
+    },
+    {
+      "jours": "Samedi",
+      "heures": "À compléter"
+    },
+    {
+      "jours": "Dimanche",
+      "heures": "Fermé (À confirmer)"
+    }
+  ],
+  "telephone": "0690 57 59 72",
+  "email": "À compléter",
+  "instagram": "https://www.instagram.com/simply_crossfit",
+  "facebook": "https://www.facebook.com/SimplyCrossFit"
+}
