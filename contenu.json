@@ -1,6 +1,7 @@
 {
   "nom": "Simply Athletic",
-  "accroche": "CrossFit · HYROX · Jarry, Guadeloupe",
+  "nom_court": "SIMPLY",
+  "accroche": "Jarry · Baie-Mahault · Guadeloupe",
   "slogan": "CrossFit et HYROX, simplement ensemble",
   "intro": "Une box où l'on s'entraîne sérieusement, dans une ambiance chaleureuse. Des cours encadrés, ouverts à tous les niveaux. Du premier jour à la ligne de départ, tu avances avec un coach et l'énergie du groupe.",
   "texte_reservation": "Réserve en ligne ou sur l'appli gratuite RESAWOD (cherche « Simply Athletic »).",
@@ -9,6 +10,36 @@
   "lien_app_android": "https://play.google.com/store/search?q=resawod&c=apps",
   "photo_accueil": "images/accueil.jpg",
   "video_accueil": "",
+  "accueil_diapos": [
+    {
+      "photo": "images/accueil.jpg",
+      "video": "",
+      "surtitre": "Chez Simply",
+      "titre": "CrossFit",
+      "texte": "Force, cardio et technique. Chaque séance est coachée et adaptée à ton niveau."
+    },
+    {
+      "photo": "images/hyrox.jpg",
+      "video": "",
+      "surtitre": "Chez Simply",
+      "titre": "HYROX",
+      "texte": "8 km de course, 8 stations. On te prépare pour la ligne de départ."
+    },
+    {
+      "photo": "images/crossfit.jpg",
+      "video": "",
+      "surtitre": "Chez Simply",
+      "titre": "La communauté",
+      "texte": "Débutant ou confirmé, on avance ensemble, avec l'énergie du groupe."
+    },
+    {
+      "photo": "images/equipe.jpg",
+      "video": "",
+      "surtitre": "Chez Simply",
+      "titre": "Compétitions & événements",
+      "texte": "Workouts à thème, compétitions, soirées : les temps forts de la box."
+    }
+  ],
   "chiffres_box": [
     {
       "valeur": "6",

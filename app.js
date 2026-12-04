@@ -42,14 +42,7 @@
     setHtml("accroche", t(c.accroche));
     setHtml("slogan", t(c.slogan));
     setHtml("intro", t(c.intro));
-    setPhoto("photo-accueil", c.photo_accueil);
-    var va = $("video-accueil"), vu = safeUrl(c.video_accueil);
-    if (va) {
-      if (vu && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-        va.src = vu; va.hidden = false; if (safeUrl(c.photo_accueil)) va.poster = safeUrl(c.photo_accueil);
-        $("photo-accueil").hidden = true;
-      } else { va.hidden = true; va.removeAttribute("src"); }
-    }
+    renderStage(c);
 
     var stats = c.chiffres_box || [];
     setHtml("stats", stats.map(function (m) { return '<div class="stat"><strong>' + t(m.valeur) + "</strong><span>" + t(m.legende) + "</span></div>"; }).join(""));
@@ -190,6 +183,60 @@
     setHtml("marquee", seq + seq + seq + seq);
 
     animer();
+  }
+
+  // ---------- Scène d'accueil : diaporama vidéo/photo + grand nom découpé ----------
+  function renderStage(c) {
+    var slides = (c.accueil_diapos || []).filter(function (d) { return safeUrl(d.video) || safeUrl(d.photo); });
+    if (!slides.length && safeUrl(c.photo_accueil)) slides = [{ photo: c.photo_accueil, video: c.video_accueil }];
+    var court = String(c.nom_court || (c.nom || "Simply").split(" ")[0]).toUpperCase();
+    document.querySelectorAll("[data-nom-court]").forEach(function (el) { el.textContent = court; });
+    setHtml("stage-media", slides.map(function (d, i) {
+      var v = safeUrl(d.video), ph = safeUrl(d.photo);
+      var m = v
+        ? '<video src="' + esc(v) + '" muted loop playsinline preload="' + (i ? "none" : "auto") + '"' + (ph ? ' poster="' + esc(ph) + '"' : "") + "></video>"
+        : '<img src="' + esc(ph) + '" alt="' + esc(d.titre || "Simply Athletic") + '"' + (i ? ' loading="lazy"' : "") + ">";
+      return '<div class="slide' + (i === 0 ? " on" : "") + '">' + m + "</div>";
+    }).join(""));
+    var cap = function (d) {
+      return d ? (d.surtitre ? '<p class="eyebrow">' + t(d.surtitre) + "</p>" : "") + (d.titre ? "<h2>" + t(d.titre) + "</h2>" : "") + (d.texte ? "<p>" + t(d.texte) + "</p>" : "") : "";
+    };
+    setHtml("stage-cap", cap(slides[0]));
+    lancerScene(slides, cap);
+  }
+
+  function lancerScene(slides, cap) {
+    var stage = $("stage");
+    if (!stage || /jsdom/i.test(navigator.userAgent)) return; // pas d'animation pendant la préparation pour Google
+    if (window.__scene) { window.__scene.forEach(clearTimeout); }
+    window.__scene = [];
+    var later = function (fn, ms) { window.__scene.push(setTimeout(fn, ms)); };
+    var items = stage.querySelectorAll(".stage-media .slide");
+    var play = function (i) {
+      items.forEach(function (el, k) {
+        el.classList.toggle("on", k === i);
+        var v = el.querySelector("video");
+        if (v) { if (k === i) { v.currentTime = 0; v.play().catch(function () {}); } else { v.pause(); } }
+      });
+    };
+    var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calme) { stage.classList.remove("intro"); stage.classList.add("full"); play(0); return; }
+    // 1. écran sombre, le nom se dessine en orange  2. la vidéo apparaît dans les lettres  3. plein écran + légende  4. diapo suivante
+    stage.classList.add("intro"); stage.classList.remove("full");
+    play(0);
+    later(function () { stage.classList.remove("intro"); }, 1900);
+    var cycle = function (i) {
+      later(function () { stage.classList.add("full"); }, 4200);
+      later(function () {
+        if (items.length < 2) return; // une seule image : on reste en plein écran
+        var n = (i + 1) % items.length;
+        stage.classList.remove("full");
+        play(n);
+        setHtml("stage-cap", cap(slides[n]));
+        window.__scene.push(setTimeout(function () { cycle(n); }, 0));
+      }, 10500);
+    };
+    cycle(0);
   }
 
   function slug(s) {

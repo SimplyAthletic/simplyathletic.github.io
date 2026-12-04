@@ -35,19 +35,31 @@
 </header>
 
 <main id="top">
-  <section class="hero" style="padding:0">
-    <video class="hero-video" id="video-accueil" autoplay muted loop playsinline preload="metadata" hidden></video>
-    <img class="hero-bg" id="photo-accueil" src="images/accueil.jpg" alt="Séance de squats encadrée par un coach">
+  <section class="stage" id="stage" aria-label="Accueil">
+    <div class="stage-media" id="stage-media"></div>
+    <div class="stage-shade"></div>
+    <div class="stage-cap" id="stage-cap" aria-live="polite"></div>
+    <div class="stage-knock" aria-hidden="true">
+      <svg viewBox="0 0 1000 240" role="presentation"><text x="500" y="205" text-anchor="middle" data-nom-court>SIMPLY</text></svg>
+    </div>
+    <div class="stage-outline" aria-hidden="true">
+      <svg viewBox="0 0 1000 240" role="presentation"><text x="500" y="205" text-anchor="middle" data-nom-court>SIMPLY</text></svg>
+    </div>
+    <div class="stage-text">
+      <h1 class="stage-tag" id="slogan">CrossFit et HYROX, simplement ensemble</h1>
+    </div>
+    <div class="stage-bottom wrap">
+      <p class="stage-place" id="accroche"></p>
+      <a class="btn pill" href="#reserver">Réserver un cours</a>
+      <div class="stage-links"><a class="btn ghost small" href="#planning">Voir le planning →</a><a class="stage-link" href="#videos">En vidéo</a></div>
+    </div>
+    <video id="video-accueil" hidden></video><img id="photo-accueil" hidden alt="">
+  </section>
+
+  <section class="manifesto">
     <div class="wrap">
-      <div class="hero-card">
-        <p class="eyebrow" id="accroche"></p>
-        <h1 id="slogan">CrossFit et HYROX</h1>
-        <p id="intro"></p>
-        <div class="btns">
-          <a class="btn dark" href="#reserver">Réserver un cours</a>
-          <a class="btn dark-ghost" href="#planning">Voir le planning</a>
-        </div>
-      </div>
+      <p class="eyebrow">Bienvenue chez Simply Athletic</p>
+      <p class="manifesto-text" id="intro"></p>
     </div>
   </section>
 

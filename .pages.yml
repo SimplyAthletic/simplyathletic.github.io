@@ -9,9 +9,10 @@ content:
     path: contenu.json
     fields:
       - { name: nom, label: Nom de la box, type: string }
+      - { name: nom_court, label: "Grand nom animé de l'accueil (ex. SIMPLY)", type: string }
       - { name: accroche, label: Petite ligne au-dessus du titre, type: string }
-      - { name: slogan, label: Grand titre, type: string }
-      - { name: intro, label: Texte d'accueil, type: text }
+      - { name: slogan, label: "Phrase sous le grand nom", type: string }
+      - { name: intro, label: "Texte de bienvenue (sous l'accueil)", type: text }
       - { name: texte_bienvenue, label: Texte du bloc « Viens rencontrer la communauté », type: text }
       - { name: photo_bienvenue, label: Photo du bloc « Viens rencontrer la communauté », type: image }
       - { name: texte_reservation, label: Texte du bandeau Réserver, type: string }
@@ -19,6 +20,16 @@ content:
       - { name: lien_app_iphone, label: Lien appli RESAWOD iPhone, type: string }
       - { name: lien_app_android, label: Lien appli RESAWOD Android, type: string }
       - { name: photo_accueil, label: Photo d'accueil, type: image }
+      - name: accueil_diapos
+        label: "Accueil : vidéos / photos qui défilent"
+        type: object
+        list: true
+        fields:
+          - { name: video, label: "Vidéo (mp4 court, sans son, moins de 20 Mo)", type: file }
+          - { name: photo, label: "Photo (affichée si pas de vidéo, ou pendant le chargement)", type: image }
+          - { name: surtitre, label: "Petit texte (ex. Chez Simply)", type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: texte, label: Texte, type: string }
       - { name: video_accueil, label: "Vidéo d'accueil en fond (mp4 court, sans son, moins de 20 Mo, facultatif)", type: file }
       - name: chiffres_box
         label: Chiffres clés de la box
