@@ -19,6 +19,14 @@ content:
       - { name: lien_app_iphone, label: Lien appli RESAWOD iPhone, type: string }
       - { name: lien_app_android, label: Lien appli RESAWOD Android, type: string }
       - { name: photo_accueil, label: Photo d'accueil, type: image }
+      - { name: video_accueil, label: "Vidéo d'accueil en fond (mp4 court, sans son, moins de 20 Mo, facultatif)", type: file }
+      - name: chiffres_box
+        label: Chiffres clés de la box
+        type: object
+        list: true
+        fields:
+          - { name: valeur, label: "Chiffre (ex. 40)", type: string }
+          - { name: legende, label: "Légende (ex. cours par semaine)", type: string }
       - name: disciplines
         label: Disciplines
         type: object
@@ -52,6 +60,17 @@ content:
         fields:
           - { name: nom, label: Niveau, type: string }
           - { name: description, label: Description, type: text }
+      - { name: videos_note, label: Texte d'intro des vidéos, type: string }
+      - name: videos
+        label: "Vidéos (la première est en grand)"
+        type: object
+        list: true
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: legende, label: Légende, type: string }
+          - { name: youtube, label: "Lien YouTube (conseillé pour les vidéos longues)", type: string }
+          - { name: fichier_video, label: "OU fichier vidéo mp4 (court, moins de 20 Mo)", type: file }
+          - { name: affiche, label: Image affichée avant la lecture, type: image }
       - { name: planning_note, label: Note sous le planning, type: string }
       - name: planning
         label: Planning
@@ -86,6 +105,34 @@ content:
           - { name: prenom, label: Prénom, type: string }
           - { name: specialite, label: Spécialités, type: string }
           - { name: photo, label: Photo, type: image }
+      - name: evenements
+        label: Compétitions et événements
+        type: object
+        list: true
+        fields:
+          - { name: date, label: "Date (ex. 30 décembre 2025 · 18h)", type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: texte, label: Texte, type: text }
+          - { name: photo, label: Photo, type: image }
+          - { name: youtube, label: "Lien YouTube (facultatif)", type: string }
+          - { name: fichier_video, label: "OU fichier vidéo mp4 (facultatif)", type: file }
+          - { name: lien, label: "Lien en savoir plus (facultatif)", type: string }
+      - name: galerie
+        label: Galerie photo
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Photo, type: image }
+          - { name: legende, label: "Légende (facultatif)", type: string }
+      - { name: lien_avis_google, label: Lien vers vos avis Google, type: string }
+      - name: avis
+        label: Avis d'adhérents
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Prénom, type: string }
+          - { name: texte, label: Avis, type: text }
+          - { name: note, label: "Note sur 5", type: number }
       - { name: boutique_note, label: Texte d'intro de la boutique, type: string }
       - name: boutique
         label: Boutique (produits)

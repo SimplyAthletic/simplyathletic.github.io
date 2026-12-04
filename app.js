@@ -23,12 +23,69 @@
   };
   var setHtml = function (id, html) { var el = $(id); if (el) el.innerHTML = html; };
 
+  // Vidéo : lien YouTube (intégré) ou fichier vidéo (mp4) envoyé dans le formulaire
+  function youtubeId(u) {
+    var m = String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+    return m ? m[1] : "";
+  }
+  function media(item, titre) {
+    var yt = youtubeId(item.youtube || item.video);
+    if (yt) return '<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0" title="' + esc(titre) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    var f = safeUrl(item.fichier_video || item.video);
+    if (f) return '<div class="media"><video src="' + esc(f) + '" controls playsinline preload="metadata"' + (safeUrl(item.affiche || item.photo) ? ' poster="' + esc(safeUrl(item.affiche || item.photo)) + '"' : "") + "></video></div>";
+    var img = safeUrl(item.affiche || item.photo);
+    return '<div class="media vide">' + (img ? '<img src="' + esc(img) + '" alt="">' : "") + '<span class="play"><i></i>Vidéo à venir</span></div>';
+  }
+
   function render(c) {
     document.querySelectorAll("[data-nom]").forEach(function (el) { el.textContent = c.nom || "Simply"; });
     setHtml("accroche", t(c.accroche));
     setHtml("slogan", t(c.slogan));
     setHtml("intro", t(c.intro));
     setPhoto("photo-accueil", c.photo_accueil);
+    var va = $("video-accueil"), vu = safeUrl(c.video_accueil);
+    if (va) {
+      if (vu && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        va.src = vu; va.hidden = false; if (safeUrl(c.photo_accueil)) va.poster = safeUrl(c.photo_accueil);
+        $("photo-accueil").hidden = true;
+      } else { va.hidden = true; va.removeAttribute("src"); }
+    }
+
+    var stats = c.chiffres_box || [];
+    setHtml("stats", stats.map(function (m) { return '<div class="stat"><strong>' + t(m.valeur) + "</strong><span>" + t(m.legende) + "</span></div>"; }).join(""));
+    $("stats").hidden = stats.length === 0;
+
+    var vids = c.videos || [];
+    $("videos").hidden = vids.length === 0;
+    setHtml("videos-note", t(c.videos_note));
+    setHtml("liste-videos", vids.map(function (v) {
+      return '<div class="clip">' + media(v, v.titre) + "<h3>" + t(v.titre) + "</h3>" + (v.legende ? "<p>" + t(v.legende) + "</p>" : "") + "</div>";
+    }).join(""));
+
+    var evts = c.evenements || [];
+    $("evenements").hidden = evts.length === 0;
+    setHtml("liste-evenements", evts.map(function (e) {
+      var m = (e.youtube || e.fichier_video) ? media(e, e.titre)
+        : (safeUrl(e.photo) ? '<div class="media"><img src="' + esc(safeUrl(e.photo)) + '" alt="' + esc(e.titre) + '" loading="lazy"></div>' : '<div class="media vide">Photo ou vidéo à venir</div>');
+      var lien = safeUrl(e.lien);
+      return '<article class="plate event">' + m + '<div class="corps"><time>' + t(e.date) + "</time><h3>" + t(e.titre) + "</h3><p>" + t(e.texte) + "</p>" +
+        (lien ? '<a class="lien" href="' + esc(lien) + '" target="_blank" rel="noopener">En savoir plus</a>' : "") + "</div></article>";
+    }).join(""));
+
+    var gal = (c.galerie || []).filter(function (g) { return safeUrl(g.photo); });
+    $("galerie").hidden = gal.length === 0;
+    setHtml("liste-galerie", gal.map(function (g) {
+      return '<figure><img src="' + esc(safeUrl(g.photo)) + '" alt="' + esc(g.legende || "Photo de la box") + '" loading="lazy">' + (g.legende ? "<figcaption>" + t(g.legende) + "</figcaption>" : "") + "</figure>";
+    }).join(""));
+
+    var avis = c.avis || [];
+    $("avis").hidden = avis.length === 0;
+    var la = safeUrl(c.lien_avis_google);
+    $("lien-avis").hidden = !la; if (la) $("lien-avis").href = la;
+    setHtml("liste-avis", avis.map(function (a) {
+      var n = Math.max(0, Math.min(5, parseInt(a.note, 10) || 5));
+      return '<figure class="plate review"><span class="etoiles" aria-label="' + n + ' étoiles sur 5">' + "★★★★★".slice(0, n) + "</span><blockquote>« " + t(a.texte) + " »</blockquote><cite>" + t(a.nom) + "</cite></figure>";
+    }).join(""));
 
     var disc = c.disciplines || [];
     var phares = disc.filter(function (d) { return d.principale; });
@@ -142,7 +199,7 @@
   // Apparition douce des blocs au défilement (le contenu reste toujours visible)
   function animer() {
     if (!("IntersectionObserver" in window) || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var els = document.querySelectorAll(".section-head, .plate, .feature-photo, .metric, .steps li, .level, .day, .team .photo");
+    var els = document.querySelectorAll(".section-head, .plate, .feature-photo, .metric, .steps li, .level, .day, .team .photo, .stat, .clip");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -156,6 +213,14 @@
       io.observe(el);
     });
   }
+
+  // Boutons de la galerie
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#gal-prev, #gal-next");
+    if (!b) return;
+    var g = $("liste-galerie"); if (!g) return;
+    g.scrollBy({ left: (b.id === "gal-next" ? 1 : -1) * g.clientWidth * 0.8, behavior: "smooth" });
+  });
 
   if (window.SIMPLY_CONTENU) { render(window.SIMPLY_CONTENU); return; }
   fetch("contenu.json", { cache: "no-cache" })

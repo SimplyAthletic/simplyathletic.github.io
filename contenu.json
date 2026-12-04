@@ -1,6 +1,6 @@
 {
-  "nom": "Simply",
-  "accroche": "CrossFit · HYROX · Guadeloupe",
+  "nom": "Simply Athletic",
+  "accroche": "CrossFit · HYROX · Jarry, Guadeloupe",
   "slogan": "CrossFit et HYROX, simplement ensemble",
   "intro": "Une box où l'on s'entraîne sérieusement, dans une ambiance chaleureuse. Des cours encadrés, ouverts à tous les niveaux. Du premier jour à la ligne de départ, tu avances avec un coach et l'énergie du groupe.",
   "texte_reservation": "Réserve en ligne ou sur l'appli gratuite RESAWOD (cherche « Simply Athletic »).",
@@ -8,6 +8,25 @@
   "lien_app_iphone": "https://apps.apple.com/fr/app/resawod/id925337499",
   "lien_app_android": "https://play.google.com/store/search?q=resawod&c=apps",
   "photo_accueil": "images/accueil.jpg",
+  "video_accueil": "",
+  "chiffres_box": [
+    {
+      "valeur": "6",
+      "legende": "disciplines"
+    },
+    {
+      "valeur": "À compléter",
+      "legende": "cours par semaine"
+    },
+    {
+      "valeur": "À compléter",
+      "legende": "coachs"
+    },
+    {
+      "valeur": "1",
+      "legende": "communauté"
+    }
+  ],
   "disciplines": [
     {
       "nom": "CrossFit",
@@ -90,6 +109,30 @@
       "photo": "",
       "points": [],
       "chiffres": []
+    }
+  ],
+  "videos_note": "Extraits de séances, de compétitions et d'événements. (Vidéos à ajouter)",
+  "videos": [
+    {
+      "titre": "Simply Athletic en action",
+      "legende": "La vidéo de présentation de la box.",
+      "youtube": "",
+      "fichier_video": "",
+      "affiche": "images/crossfit.jpg"
+    },
+    {
+      "titre": "Compétition HYROX",
+      "legende": "Extrait de compétition.",
+      "youtube": "",
+      "fichier_video": "",
+      "affiche": "images/hyrox.jpg"
+    },
+    {
+      "titre": "WOD du jour",
+      "legende": "Une séance CrossFit à la box.",
+      "youtube": "",
+      "fichier_video": "",
+      "affiche": "images/niveaux.jpg"
     }
   ],
   "niveaux": [
@@ -332,6 +375,79 @@
   "photo_niveaux": "images/niveaux.jpg",
   "photo_equipe": "images/equipe.jpg",
   "texte_equipe": "Les coachs expliquent les mouvements, proposent des adaptations et t'accompagnent vers tes objectifs.",
+  "evenements": [
+    {
+      "date": "30 décembre 2025 · 18h",
+      "titre": "Last Workout 2025",
+      "texte": "La dernière séance de l'année, tous ensemble.",
+      "photo": "images/equipe.jpg",
+      "youtube": "",
+      "fichier_video": "",
+      "lien": ""
+    },
+    {
+      "date": "31 octobre 2025",
+      "titre": "Workout Halloween",
+      "texte": "WOD en team de 4. Déguisements bienvenus.",
+      "photo": "",
+      "youtube": "",
+      "fichier_video": "",
+      "lien": ""
+    },
+    {
+      "date": "À compléter",
+      "titre": "Compétition HYROX",
+      "texte": "Nos athlètes sur la ligne de départ. (À compléter)",
+      "photo": "images/hyrox.jpg",
+      "youtube": "",
+      "fichier_video": "",
+      "lien": ""
+    }
+  ],
+  "galerie": [
+    {
+      "photo": "images/crossfit.jpg",
+      "legende": ""
+    },
+    {
+      "photo": "images/hyrox.jpg",
+      "legende": ""
+    },
+    {
+      "photo": "images/niveaux.jpg",
+      "legende": ""
+    },
+    {
+      "photo": "images/equipe.jpg",
+      "legende": ""
+    },
+    {
+      "photo": "images/bienvenue.jpg",
+      "legende": ""
+    },
+    {
+      "photo": "images/accueil.jpg",
+      "legende": ""
+    }
+  ],
+  "lien_avis_google": "",
+  "avis": [
+    {
+      "nom": "Prénom (À compléter)",
+      "texte": "Copie ici un avis Google d'un adhérent. (À compléter)",
+      "note": 5
+    },
+    {
+      "nom": "Prénom (À compléter)",
+      "texte": "Copie ici un avis Google d'un adhérent. (À compléter)",
+      "note": 5
+    },
+    {
+      "nom": "Prénom (À compléter)",
+      "texte": "Copie ici un avis Google d'un adhérent. (À compléter)",
+      "note": 5
+    }
+  ],
   "photo_bienvenue": "images/bienvenue.jpg",
   "texte_bienvenue": "Découvre la box, échange avec l'équipe et trouve le cours qui te correspond."
 }

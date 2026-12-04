@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#0b1631">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="favicon.png" type="image/png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simply · CrossFit &amp; HYROX en Guadeloupe</title>
+<title>Simply Athletic · CrossFit &amp; HYROX en Guadeloupe</title>
 <meta name="description" content="Simply, box de CrossFit et HYROX en Guadeloupe. Yoga, mobilité, renfo gym et Tabata. Cours coachés pour tous les niveaux, réservation sur RESAWOD.">
 <meta property="og:title" content="Simply · CrossFit &amp; HYROX">
 <meta property="og:description" content="Box de CrossFit et HYROX en Guadeloupe. Réservez vos cours sur RESAWOD.">
@@ -17,17 +18,17 @@
 <!--CORPS-->
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top"><span data-nom>Simply</span><span>.</span></a>
+    <a class="logo" href="#top"><img src="images/logo.png" alt="" width="46" height="46"><span class="nom">Simply <b>Athletic</b></span></a>
     <nav aria-label="Navigation principale">
       <ul>
         <li><a href="#disciplines">Disciplines</a></li>
         <li><a href="#planning">Planning</a></li>
-        <li><a href="#niveaux-section">Niveaux</a></li>
         <li><a href="#equipe">Coachs</a></li>
+        <li><a href="#videos">Vidéos</a></li>
+        <li><a href="#evenements">Événements</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="#boutique">Boutique</a></li>
-        <li><a href="#faq-section">FAQ</a></li>
-      </ul>
+        </ul>
     </nav>
     <a class="btn" href="#reserver">Réserver</a>
   </div>
@@ -35,6 +36,7 @@
 
 <main id="top">
   <section class="hero" style="padding:0">
+    <video class="hero-video" id="video-accueil" autoplay muted loop playsinline preload="metadata" hidden></video>
     <img class="hero-bg" id="photo-accueil" src="images/accueil.jpg" alt="Séance de squats encadrée par un coach">
     <div class="wrap">
       <div class="hero-card">
@@ -51,10 +53,12 @@
 
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
+  <div class="wrap"><div class="stats" id="stats"></div></div>
+
   <section id="disciplines">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">Les disciplines</p><h2>Deux disciplines, une seule communauté</h2></div>
+        <div><p class="eyebrow">Les disciplines</p><h2>Deux disciplines. Une seule communauté.</h2></div>
         <p class="lead">Les deux se complètent : on progresse dans l'une en travaillant l'autre.</p>
       </div>
       <div class="duo" id="duo"></div>
@@ -65,16 +69,26 @@
 
   <section class="alt" id="autres-cours">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">En plus</p><h2>Et aussi, d'autres cours</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">En plus</p><h2>Et aussi.</h2></div></div>
       <div class="more" id="disc-more"></div>
       <p class="more-note">Une question sur un cours ? Demande le détail au coach.</p>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Ça se passe chez Simply</p><h2>En vidéo.</h2></div>
+        <p class="lead" id="videos-note"></p>
+      </div>
+      <div class="videos" id="liste-videos"></div>
     </div>
   </section>
 
   <section id="planning">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">Ta semaine chez Simply</p><h2>Planning des cours</h2></div>
+        <div><p class="eyebrow">Ta semaine chez Simply</p><h2>La semaine.</h2></div>
         <a class="btn ghost" href="#reserver">Réserver un créneau</a>
       </div>
       <div class="week" id="week"></div>
@@ -87,7 +101,7 @@
       <img class="photo feature-photo" id="photo-niveaux" src="images/niveaux.jpg" alt="Un coach accompagne une adhérente sur un squat">
       <div class="feature-text">
         <p class="eyebrow">Pour qui ?</p>
-        <h2>Tous les niveaux sont les bienvenus</h2>
+        <h2>Tous les niveaux. Bienvenus.</h2>
         <p class="lead">Pas besoin de savoir tout faire pour rejoindre le groupe. Le point de départ et les objectifs se construisent avec toi.</p>
         <div class="levels" id="niveaux"></div>
       </div>
@@ -97,7 +111,7 @@
   <section id="equipe">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">L'équipe</p><h2>Des coachs à ton écoute</h2></div>
+        <div><p class="eyebrow">L'équipe</p><h2>Les coachs.</h2></div>
         <p class="lead">Un suivi personnalisé et un esprit d'équipe, à chaque étape de ta pratique.</p>
       </div>
       <div class="team">
@@ -111,31 +125,61 @@
     </div>
   </section>
 
-  <section class="alt" id="tarifs">
+  <section class="alt" id="evenements">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">Les tarifs</p><h2>Des formules simples</h2></div>
+        <div><p class="eyebrow">Compétitions &amp; événements</p><h2>On vit ensemble.</h2></div>
+        <p class="lead">Compétitions, workouts à thème, soirées : les temps forts de la box.</p>
+      </div>
+      <div class="events" id="liste-evenements"></div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Galerie</p><h2>Dans la box.</h2></div>
+        <div class="gallery-nav"><button type="button" id="gal-prev" aria-label="Photos précédentes">←</button><button type="button" id="gal-next" aria-label="Photos suivantes">→</button></div>
+      </div>
+      <div class="gallery" id="liste-galerie" tabindex="0" aria-label="Galerie photo, faire défiler"></div>
+    </div>
+  </section>
+
+  <section class="alt" id="avis">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Ils s'entraînent chez Simply</p><h2>Ils en parlent.</h2></div>
+        <a class="btn ghost" id="lien-avis" href="#" target="_blank" rel="noopener">Tous les avis Google</a>
+      </div>
+      <div class="reviews" id="liste-avis"></div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Les tarifs</p><h2>Des formules simples.</h2></div>
         <p class="lead" id="tarifs-note"></p>
       </div>
       <div class="prices" id="prix"></div>
     </div>
   </section>
 
-  <section id="boutique">
+  <section class="alt" id="boutique">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">La boutique Simply</p><h2>Boutique</h2></div>
+        <div><p class="eyebrow">La boutique Simply</p><h2>La boutique.</h2></div>
         <p class="lead" id="boutique-note"></p>
       </div>
       <div class="shop" id="produits"></div>
     </div>
   </section>
 
-  <section class="alt" id="faq-section">
+  <section id="faq-section">
     <div class="wrap faq-grid">
       <div style="display:flex;flex-direction:column;gap:1rem">
         <p class="eyebrow" style="margin:0">Avant de venir</p>
-        <h2>Questions fréquentes</h2>
+        <h2>Questions.</h2>
         <p class="lead">Un doute sur ta première séance ? Parlons-en avant ta venue.</p>
         <div><a class="btn ghost" href="#reserver">Nous contacter</a></div>
       </div>
@@ -143,10 +187,10 @@
     </div>
   </section>
 
-  <section id="reserver">
+  <section class="alt" id="reserver">
     <div class="wrap visit">
       <div class="plate jaune">
-        <h2>Viens rencontrer la communauté Simply</h2>
+        <h2>Viens rencontrer la communauté.</h2>
         <p id="texte-bienvenue"></p>
         <p id="cta-sub" style="font-weight:600"></p>
         <div class="stores">
@@ -173,21 +217,31 @@
       <img class="photo" id="photo-bienvenue" src="images/bienvenue.jpg" alt="Accueil d'une nouvelle adhérente à la box">
     </div>
   </section>
+  <section class="closer">
+    <div class="wrap">
+      <img src="images/logo.png" alt="Logo Simply Athletic" width="110" height="110">
+      <h2>Ta première séance t'attend.</h2>
+      <p>Débutant ou confirmé, viens essayer. Le reste, on le construit ensemble.</p>
+      <a class="btn dark" href="#reserver">Réserver un cours</a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <p class="logo"><span data-nom>Simply</span><span>.</span></p>
+      <p class="logo"><img src="images/logo.png" alt="" width="46" height="46"><span class="nom">Simply <b>Athletic</b></span></p>
       <p>CrossFit et HYROX, simplement ensemble.</p>
     </div>
     <div>
       <p class="eyebrow">Les cours</p>
-      <ul><li><a href="#disciplines">Disciplines</a></li><li><a href="#planning">Planning</a></li><li><a href="#niveaux-section">Niveaux</a></li></ul>
+      <ul><li><a href="#disciplines">Disciplines</a></li><li><a href="#planning">Planning</a></li><li><a href="#niveaux-section">Niveaux</a></li><li><a href="#videos">Vidéos</a></li><li><a href="#evenements">Événements</a></li></ul>
     </div>
     <div>
       <p class="eyebrow">La box</p>
-      <ul><li><a href="#equipe">Coachs</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#boutique">Boutique</a></li><li><a href="#faq-section">FAQ</a></li></ul>
+      <ul><li><a href="#equipe">Coachs</a></li>
+        <li><a href="#videos">Vidéos</a></li>
+        <li><a href="#evenements">Événements</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#boutique">Boutique</a></li><li><a href="#faq-section">FAQ</a></li></ul>
     </div>
     <p class="bas">© <span id="annee">2026</span> <span data-nom>Simply</span> · Box CrossFit &amp; HYROX · Réservations via RESAWOD</p>
   </div>
