@@ -1,0 +1,25 @@
+name: Importer les photos du Gamma
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p images
+          B=https://cdn.gamma.app/2ghgj4d8twqh1ov/generated-images
+          curl -fsSL -o images/accueil.jpg  $B/01M6Y8TGPVNWX4SNAZZERY82DH.jpg
+          curl -fsSL -o images/crossfit.jpg $B/01M6Y8TF7YC4R92NEN8VSW2BAV.jpg
+          curl -fsSL -o images/hyrox.jpg    $B/01M6Y8TEKVD5VK1H0AN3DY0PP7.jpg
+          curl -fsSL -o images/niveaux.jpg  $B/01M6Y8TG06C75M7271DGXB84TK.jpg
+          curl -fsSL -o images/equipe.jpg   $B/01M6Y8TH36876Z0QPA7DA5JZ0W.jpg
+          curl -fsSL -o images/bienvenue.jpg $B/01M6Y8TF9HPWMF38TVNJGNW5DG.jpg
+          ls -la images
+      - run: |
+          git config user.name "SimplyAthletic"
+          git config user.email "SimplyAthletic@users.noreply.github.com"
+          git add images
+          git commit -m "Photos importées du brouillon Gamma" || echo "rien à importer"
+          git push
