@@ -7,43 +7,89 @@
   "lien_resawod": "https://social.resawod.com/fr/box/simply-athletic/reserver",
   "lien_app_iphone": "https://apps.apple.com/fr/app/resawod/id925337499",
   "lien_app_android": "https://play.google.com/store/search?q=resawod&c=apps",
-  "photo_accueil": "",
+  "photo_accueil": "images/accueil.jpg",
   "disciplines": [
     {
       "nom": "CrossFit",
       "categorie": "Force · cardio · technique",
-      "description": "Haltérophilie, gymnastique et cardio dans des séances variées. Échauffement, travail technique puis WOD du jour, adapté à ton niveau par le coach.",
-      "principale": true
+      "description": "Haltérophilie, gymnastique, cardio : chaque mouvement est adapté à ton niveau.",
+      "principale": true,
+      "titre": "CrossFit : des séances variées, encadrées par un coach",
+      "photo": "images/crossfit.jpg",
+      "points": [
+        {
+          "titre": "Échauffement",
+          "texte": "Préparer le corps aux mouvements de la séance."
+        },
+        {
+          "titre": "Travail technique",
+          "texte": "Prendre le temps d'apprendre et d'ajuster le geste."
+        },
+        {
+          "titre": "WOD du jour",
+          "texte": "Réaliser l'entraînement avec les adaptations proposées par le coach."
+        }
+      ],
+      "chiffres": []
     },
     {
       "nom": "HYROX",
       "categorie": "8 km de course · 8 stations",
-      "description": "Course à pied entrecoupée de stations : ergomètres, sled, wall balls… Pour débuter comme pour viser un chrono.",
-      "principale": true
+      "description": "Pour débuter comme pour viser un chrono. La course est entrecoupée de stations : les séances travaillent le running, les ergomètres, le sled et les wall balls pour préparer ces efforts et leurs enchaînements.",
+      "principale": true,
+      "titre": "HYROX : prépare-toi à la course",
+      "photo": "images/hyrox.jpg",
+      "points": [],
+      "chiffres": [
+        {
+          "valeur": "8 km",
+          "legende": "de course"
+        },
+        {
+          "valeur": "8",
+          "legende": "stations fonctionnelles"
+        }
+      ]
     },
     {
       "nom": "Yoga",
       "categorie": "Récupération",
       "description": "Souplesse, respiration et retour au calme. Le complément idéal des séances intenses.",
-      "principale": false
+      "principale": false,
+      "titre": "",
+      "photo": "",
+      "points": [],
+      "chiffres": []
     },
     {
       "nom": "Mobilité",
       "categorie": "Prévention",
       "description": "Gagner en amplitude, mieux bouger et limiter les blessures.",
-      "principale": false
+      "principale": false,
+      "titre": "",
+      "photo": "",
+      "points": [],
+      "chiffres": []
     },
     {
       "nom": "Renfo gym",
       "categorie": "Renforcement",
       "description": "Renforcement musculaire et gainage, au poids du corps ou avec du petit matériel.",
-      "principale": false
+      "principale": false,
+      "titre": "",
+      "photo": "",
+      "points": [],
+      "chiffres": []
     },
     {
       "nom": "Tabata",
       "categorie": "20 s effort · 10 s repos",
       "description": "Intervalles courts et intenses, pour un maximum d'effet en peu de temps.",
-      "principale": false
+      "principale": false,
+      "titre": "",
+      "photo": "",
+      "points": [],
+      "chiffres": []
     }
   ],
   "niveaux": [
@@ -282,5 +328,10 @@
   "telephone": "0690 57 59 72",
   "email": "À compléter",
   "instagram": "https://www.instagram.com/simply_crossfit",
-  "facebook": "https://www.facebook.com/SimplyCrossFit"
+  "facebook": "https://www.facebook.com/SimplyCrossFit",
+  "photo_niveaux": "images/niveaux.jpg",
+  "photo_equipe": "images/equipe.jpg",
+  "texte_equipe": "Les coachs expliquent les mouvements, proposent des adaptations et t'accompagnent vers tes objectifs.",
+  "photo_bienvenue": "images/bienvenue.jpg",
+  "texte_bienvenue": "Découvre la box, échange avec l'équipe et trouve le cours qui te correspond."
 }

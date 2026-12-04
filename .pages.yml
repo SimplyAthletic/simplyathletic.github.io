@@ -12,6 +12,8 @@ content:
       - { name: accroche, label: Petite ligne au-dessus du titre, type: string }
       - { name: slogan, label: Grand titre, type: string }
       - { name: intro, label: Texte d'accueil, type: text }
+      - { name: texte_bienvenue, label: Texte du bloc « Viens rencontrer la communauté », type: text }
+      - { name: photo_bienvenue, label: Photo du bloc « Viens rencontrer la communauté », type: image }
       - { name: texte_reservation, label: Texte du bandeau Réserver, type: string }
       - { name: lien_resawod, label: Lien réservation en ligne RESAWOD, type: string }
       - { name: lien_app_iphone, label: Lien appli RESAWOD iPhone, type: string }
@@ -25,7 +27,24 @@ content:
           - { name: nom, label: Nom, type: string }
           - { name: categorie, label: Petite étiquette, type: string }
           - { name: description, label: Description, type: text }
-          - { name: principale, label: "Discipline phare (grande carte)", type: boolean }
+          - { name: principale, label: "Discipline phare (grande section avec photo)", type: boolean }
+          - { name: titre, label: "Titre de la grande section (disciplines phares)", type: string }
+          - { name: photo, label: "Photo (disciplines phares)", type: image }
+          - name: points
+            label: "Étapes de la séance (facultatif)"
+            type: object
+            list: true
+            fields:
+              - { name: titre, label: Étape, type: string }
+              - { name: texte, label: Texte, type: string }
+          - name: chiffres
+            label: "Chiffres clés (facultatif, ex. 8 km)"
+            type: object
+            list: true
+            fields:
+              - { name: valeur, label: "Chiffre (ex. 8 km)", type: string }
+              - { name: legende, label: "Légende (ex. de course)", type: string }
+      - { name: photo_niveaux, label: Photo de la section Niveaux, type: image }
       - name: niveaux
         label: Niveaux
         type: object
@@ -57,6 +76,8 @@ content:
           - { name: prix, label: "Prix (ex. 89 € / mois)", type: string }
           - { name: detail, label: Détail, type: string }
           - { name: mis_en_avant, label: "Mettre en avant (fond jaune)", type: boolean }
+      - { name: photo_equipe, label: Photo de l'équipe, type: image }
+      - { name: texte_equipe, label: Texte de présentation de l'équipe, type: text }
       - name: coachs
         label: Coachs
         type: object
