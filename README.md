@@ -30,3 +30,10 @@ Apparence (couleurs, polices, animations)
 - Clique sur **« Save »**, attends 1 à 2 minutes, puis recharge le site.
 - Pour revenir au rendu d'origine, remets les choix marqués « (actuel) » ou « (actuelle) » et les couleurs : fond #06191b, principale #ee6a1f, secondaire #0b666c, texte #f2f6f5.
 - Les visiteurs qui ont réglé leur téléphone ou ordinateur sur « réduire les animations » voient le site sans mouvement, quel que soit ton choix.
+
+Essayer avant de changer (aperçu instantané)
+- Ouvre **https://simplyathletic.github.io/atelier.html** (page cachée : pas dans le menu, pas sur Google).
+- Le site s'affiche avec un panneau de réglages : couleurs (avec une pipette), polices, taille des titres, animations. Tout change en direct, rien n'est enregistré et les visiteurs ne voient rien.
+- « ▶ Rejouer les animations » relance l'accueil et les apparitions. Sur ordinateur, les boutons « Ordinateur / Téléphone » en bas à droite montrent le rendu sur mobile.
+- Quand ça te plaît : la liste « À recopier dans Pages CMS » donne chaque choix avec le même nom que dans le formulaire. Ouvre Pages CMS > « Apparence du site », recopie, puis « Save ». Le bouton « Copier la liste » permet de la coller où tu veux (par exemple dans un message à Claude).
+- « Revenir au site en ligne » remet les réglages actuels du site.
