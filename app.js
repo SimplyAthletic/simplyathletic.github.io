@@ -37,7 +37,99 @@
     return '<div class="media vide">' + (img ? '<img src="' + esc(img) + '" alt="">' : "") + '<span class="play"><i></i>Vidéo à venir</span></div>';
   }
 
+  // ---------- Apparence (rubrique « Apparence » du formulaire) ----------
+  // Valeurs par défaut = rendu d'origine. Seuls les réglages modifiés sont appliqués.
+  var DEFAUT = { couleur_fond: "#06191b", couleur_accent: "#ee6a1f", couleur_petrole: "#0b666c", couleur_texte: "#f2f6f5",
+    police_titres: "Barlow Condensed", police_texte: "Barlow", taille_titres: "normale", vitesse: "normale",
+    animation_sections: "glisse", transition_diaporama: "fondu", zoom_photos: true };
+  var POLICES_TITRES = { "Barlow Condensed": "wght@600;800", "Oswald": "wght@500;700", "Bebas Neue": "", "Anton": "", "Archivo Black": "",
+    "Montserrat": "wght@600;800", "Teko": "wght@500;700", "Big Shoulders Display": "wght@600;800" };
+  var POLICES_TEXTE = { "Barlow": "wght@400;500;600", "Inter": "wght@400;500;600", "Montserrat": "wght@400;500;600", "Poppins": "wght@400;500;600",
+    "Roboto": "wght@400;500;700", "Open Sans": "wght@400;500;600", "Lato": "wght@400;700" };
+  var TAILLES = { petite: 0.85, normale: 1, grande: 1.15, "tres-grande": 1.3 };
+  var VITESSES = { lente: 1.6, normale: 1, rapide: 0.6 };
+
+  function hex(v) {
+    var m = String(v || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!m) return "";
+    var h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1];
+    return "#" + h.toLowerCase();
+  }
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, p) { // p = part de b (0 à 1)
+    var x = rgb(a), y = rgb(b);
+    return "#" + x.map(function (v, i) { return ("0" + Math.round(v + (y[i] - v) * p).toString(16)).slice(-2); }).join("");
+  }
+  function rgba(h, o) { return "rgba(" + rgb(h).join(",") + "," + o + ")"; }
+
+  function appliquerApparence(a) {
+    a = a || {};
+    var root = document.documentElement, css = [], vars = [];
+    var val = function (k) { return a[k] == null || a[k] === "" ? DEFAUT[k] : a[k]; };
+    var coul = function (k) { return hex(a[k]) || DEFAUT[k]; };
+    var fond = coul("couleur_fond"), acc = coul("couleur_accent"), pet = coul("couleur_petrole"), txt = coul("couleur_texte");
+
+    if (fond !== DEFAUT.couleur_fond || txt !== DEFAUT.couleur_texte) {
+      vars.push("--fond:" + fond, "--encre:" + fond, "--blanc:" + txt, "--gris:" + mix(txt, fond, 0.3),
+        "--fond-2:" + mix(fond, txt, 0.04), "--fond-3:" + mix(fond, txt, 0.09), "--trait:" + mix(fond, txt, 0.2));
+      css.push(".site-header{background:" + rgba(fond, 0.94) + "}",
+        ".stage-shade{background:linear-gradient(180deg," + rgba(fond, 0.55) + " 0%," + rgba(fond, 0) + " 30%," + rgba(fond, 0) + " 55%," + rgba(fond, 0.85) + " 100%)}",
+        ".hero::after{background:linear-gradient(90deg," + rgba(fond, 0.15) + " 0%," + rgba(fond, 0.55) + " 55%," + rgba(fond, 0.85) + " 100%)}",
+        ".site-footer{background:" + mix(fond, "#000000", 0.3) + "}");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", fond);
+    }
+    if (acc !== DEFAUT.couleur_accent) {
+      vars.push("--accent:" + acc);
+      css.push(".hero-card{background:" + rgba(acc, 0.96) + "}",
+        ".stage-outline text{filter:drop-shadow(0 0 10px " + rgba(acc, 0.65) + ")}",
+        ".btn.pill{box-shadow:0 0 0 0 " + rgba(acc, 0.6) + "}",
+        "@keyframes pulse{0%{box-shadow:0 0 0 0 " + rgba(acc, 0.55) + "}70%{box-shadow:0 0 0 14px " + rgba(acc, 0) + "}100%{box-shadow:0 0 0 0 " + rgba(acc, 0) + "}}");
+    }
+    if (pet !== DEFAUT.couleur_petrole) vars.push("--petrole:" + pet);
+
+    var pt = val("police_titres"), pb = val("police_texte");
+    if (!(pt in POLICES_TITRES)) pt = DEFAUT.police_titres;
+    if (!(pb in POLICES_TEXTE)) pb = DEFAUT.police_texte;
+    if (pt !== DEFAUT.police_titres || pb !== DEFAUT.police_texte) {
+      var fam = function (n, w) { return "family=" + n.replace(/ /g, "+") + (w ? ":" + w : ""); };
+      var link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+      if (link) link.setAttribute("href", "https://fonts.googleapis.com/css2?" + fam(pt, POLICES_TITRES[pt]) + (pb !== pt ? "&" + fam(pb, POLICES_TEXTE[pb]) : "") + "&display=swap");
+      vars.push('--display:"' + pt + '","Arial Narrow",Arial,sans-serif', '--body:"' + pb + '",system-ui,-apple-system,"Segoe UI",sans-serif');
+      if (!POLICES_TITRES[pt]) css.push("h1,h2,h3,h4,.btn,.stage svg text{font-synthesis:none}"); // polices à une seule graisse : pas de faux gras
+    }
+    var tl = TAILLES[val("taille_titres")];
+    if (tl && tl !== 1) vars.push("--titres:" + tl);
+    var vt = VITESSES[val("vitesse")];
+    if (vt && vt !== 1) vars.push("--vitesse:" + vt);
+
+    if (vars.length) css.unshift(":root{" + vars.join(";") + "}");
+    var st = document.getElementById("apparence");
+    if (css.length) {
+      if (!st) { st = document.createElement("style"); st.id = "apparence"; document.head.appendChild(st); }
+      st.textContent = css.join("\n");
+    } else if (st) { st.parentNode.removeChild(st); }
+
+    var sec = val("animation_sections"), dia = val("transition_diaporama");
+    if (sec !== DEFAUT.animation_sections) root.setAttribute("data-sections", sec); else root.removeAttribute("data-sections");
+    if (dia !== DEFAUT.transition_diaporama) root.setAttribute("data-diapo", dia); else root.removeAttribute("data-diapo");
+    if (a.zoom_photos === false) root.setAttribute("data-zoom-photos", "non"); else root.removeAttribute("data-zoom-photos");
+    window.__sections = sec;
+  }
+
+  // Le grand nom de l'accueil reste dans le cadre, quelle que soit la police
+  function ajusterNom() {
+    if (!document.fonts || /jsdom/i.test(navigator.userAgent)) return;
+    document.fonts.ready.then(function () {
+      document.querySelectorAll(".stage svg text").forEach(function (el) {
+        el.removeAttribute("textLength"); el.removeAttribute("lengthAdjust");
+        try { if (el.getComputedTextLength() > 960) { el.setAttribute("textLength", "960"); el.setAttribute("lengthAdjust", "spacingAndGlyphs"); } } catch (e) {}
+      });
+    });
+  }
+
   function render(c) {
+    appliquerApparence(c.apparence);
     document.querySelectorAll("[data-nom]").forEach(function (el) { el.textContent = c.nom || "Simply"; });
     setHtml("accroche", t(c.accroche));
     setHtml("slogan", t(c.slogan));
@@ -202,6 +294,7 @@
       return d ? (d.surtitre ? '<p class="eyebrow">' + t(d.surtitre) + "</p>" : "") + (d.titre ? "<h2>" + t(d.titre) + "</h2>" : "") + (d.texte ? "<p>" + t(d.texte) + "</p>" : "") : "";
     };
     setHtml("stage-cap", cap(slides[0]));
+    ajusterNom();
     lancerScene(slides, cap);
   }
 
@@ -214,6 +307,9 @@
     var items = stage.querySelectorAll(".stage-media .slide");
     var play = function (i) {
       items.forEach(function (el, k) {
+        var etait = el.classList.contains("on");
+        if (k === i && !etait) { el.classList.remove("sort"); void el.offsetWidth; } // repart du bon côté (glissement)
+        el.classList.toggle("sort", etait && k !== i);
         el.classList.toggle("on", k === i);
         var v = el.querySelector("video");
         if (v) { if (k === i) { v.currentTime = 0; v.play().catch(function () {}); } else { v.pause(); } }
@@ -245,6 +341,7 @@
 
   // Apparition douce des blocs au défilement (le contenu reste toujours visible)
   function animer() {
+    if (window.__sections === "aucune") return;
     if (!("IntersectionObserver" in window) || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var els = document.querySelectorAll(".section-head, .plate, .feature-photo, .metric, .steps li, .level, .day, .team .photo, .stat, .clip");
     var io = new IntersectionObserver(function (entries) {
@@ -270,8 +367,8 @@
   });
 
   if (window.SIMPLY_CONTENU) { render(window.SIMPLY_CONTENU); return; }
-  fetch("contenu.json", { cache: "no-cache" })
-    .then(function (r) { return r.json(); })
-    .then(render)
+  var lire = function (f) { return fetch(f, { cache: "no-cache" }).then(function (r) { return r.json(); }); };
+  Promise.all([lire("contenu.json"), lire("apparence.json").catch(function () { return {}; })])
+    .then(function (r) { r[0].apparence = r[1]; render(r[0]); })
     .catch(function (e) { console.error("Impossible de lire contenu.json", e); });
 })();

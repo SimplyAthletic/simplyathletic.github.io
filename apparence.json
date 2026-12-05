@@ -1,0 +1,13 @@
+{
+  "couleur_fond": "#06191b",
+  "couleur_accent": "#ee6a1f",
+  "couleur_petrole": "#0b666c",
+  "couleur_texte": "#f2f6f5",
+  "police_titres": "Barlow Condensed",
+  "police_texte": "Barlow",
+  "taille_titres": "normale",
+  "animation_sections": "glisse",
+  "transition_diaporama": "fondu",
+  "zoom_photos": true,
+  "vitesse": "normale"
+}

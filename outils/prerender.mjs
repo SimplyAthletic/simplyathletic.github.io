@@ -7,6 +7,7 @@ import path from "node:path";
 const out = process.argv[2] || "_site";
 const base = (process.argv[3] || "").replace(/\/?$/, "/");
 const c = JSON.parse(fs.readFileSync("contenu.json", "utf8"));
+if (fs.existsSync("apparence.json")) c.apparence = JSON.parse(fs.readFileSync("apparence.json", "utf8"));
 const html = fs.readFileSync("index.html", "utf8");
 
 const dom = new JSDOM(html, { runScripts: "outside-only" });
@@ -48,7 +49,7 @@ head.appendChild(s);
 
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "index.html"), dom.serialize());
-for (const f of ["style.css", "app.js", "contenu.json"]) fs.copyFileSync(f, path.join(out, f));
+for (const f of ["style.css", "app.js", "contenu.json", "apparence.json"].filter((f) => fs.existsSync(f))) fs.copyFileSync(f, path.join(out, f));
 if (fs.existsSync("images")) fs.cpSync("images", path.join(out, "images"), { recursive: true });
 if (base !== "/") {
   fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);

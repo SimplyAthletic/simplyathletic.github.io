@@ -176,3 +176,108 @@ content:
       - { name: email, label: E-mail, type: string }
       - { name: instagram, label: Lien Instagram, type: string }
       - { name: facebook, label: Lien Facebook, type: string }
+
+  - name: apparence
+    label: Apparence du site (couleurs, polices, animations)
+    type: file
+    path: apparence.json
+    fields:
+      - name: couleur_fond
+        label: Couleur du fond
+        description: "Code couleur commençant par # (ex. #06191b, le fond actuel). Choisis une couleur sur htmlcolorcodes.com et copie le code. Conseil : garde un fond foncé pour l'effet du grand nom de l'accueil."
+        type: string
+        default: "#06191b"
+        pattern: { regex: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', message: "Un code couleur du type #ee6a1f" }
+      - name: couleur_accent
+        label: Couleur principale (boutons, titres colorés)
+        description: "Actuellement orange : #ee6a1f"
+        type: string
+        default: "#ee6a1f"
+        pattern: { regex: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', message: "Un code couleur du type #ee6a1f" }
+      - name: couleur_petrole
+        label: Couleur secondaire (bandeau final)
+        description: "Actuellement bleu pétrole : #0b666c"
+        type: string
+        default: "#0b666c"
+        pattern: { regex: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', message: "Un code couleur du type #0b666c" }
+      - name: couleur_texte
+        label: Couleur du texte
+        description: "Actuellement blanc cassé : #f2f6f5. Doit bien contraster avec le fond."
+        type: string
+        default: "#f2f6f5"
+        pattern: { regex: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', message: "Un code couleur du type #f2f6f5" }
+      - name: police_titres
+        label: Police des titres
+        description: "Actuelle : Barlow Condensed. Tu peux voir chaque police sur fonts.google.com."
+        type: select
+        default: Barlow Condensed
+        options:
+          values:
+            - { value: Barlow Condensed, label: "Barlow Condensed (actuelle, étroite et sportive)" }
+            - { value: Oswald, label: "Oswald (étroite, classique)" }
+            - { value: Bebas Neue, label: "Bebas Neue (très haute, style affiche)" }
+            - { value: Anton, label: "Anton (très grasse, impact)" }
+            - { value: Teko, label: "Teko (carrée, technique)" }
+            - { value: Big Shoulders Display, label: "Big Shoulders Display (industrielle)" }
+            - { value: Archivo Black, label: "Archivo Black (large et grasse)" }
+            - { value: Montserrat, label: "Montserrat (ronde, moderne)" }
+      - name: police_texte
+        label: Police du texte
+        description: "Actuelle : Barlow."
+        type: select
+        default: Barlow
+        options:
+          values:
+            - { value: Barlow, label: "Barlow (actuelle)" }
+            - { value: Inter, label: Inter }
+            - { value: Montserrat, label: Montserrat }
+            - { value: Poppins, label: Poppins }
+            - { value: Roboto, label: Roboto }
+            - { value: Open Sans, label: Open Sans }
+            - { value: Lato, label: Lato }
+      - name: taille_titres
+        label: Taille des titres
+        type: select
+        default: normale
+        options:
+          values:
+            - { value: petite, label: Plus petits }
+            - { value: normale, label: "Normale (actuelle)" }
+            - { value: grande, label: Plus grands }
+            - { value: tres-grande, label: Très grands }
+      - name: animation_sections
+        label: Apparition des blocs quand on fait défiler la page
+        type: select
+        default: glisse
+        options:
+          values:
+            - { value: glisse, label: "Glissement vers le haut (actuel)" }
+            - { value: fondu, label: Fondu }
+            - { value: fondu-glisse, label: "Fondu + glissement vers le haut" }
+            - { value: cote, label: "Glissement depuis la gauche" }
+            - { value: zoom, label: Zoom }
+            - { value: aucune, label: Aucune animation }
+      - name: transition_diaporama
+        label: Passage d'une vidéo / photo à l'autre (accueil)
+        type: select
+        default: fondu
+        options:
+          values:
+            - { value: fondu, label: "Fondu (actuel)" }
+            - { value: glisse, label: "Glissement de côté (slide)" }
+            - { value: glisse-haut, label: "Glissement vers le haut" }
+            - { value: zoom, label: Zoom }
+            - { value: net, label: "Coupure nette (sans effet)" }
+      - name: zoom_photos
+        label: Zoom lent sur les photos de l'accueil
+        type: boolean
+        default: true
+      - name: vitesse
+        label: Vitesse des animations
+        type: select
+        default: normale
+        options:
+          values:
+            - { value: lente, label: Lente }
+            - { value: normale, label: "Normale (actuelle)" }
+            - { value: rapide, label: Rapide }
