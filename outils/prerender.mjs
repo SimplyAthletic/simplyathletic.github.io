@@ -49,7 +49,7 @@ head.appendChild(s);
 
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "index.html"), dom.serialize());
-for (const f of ["style.css", "app.js", "contenu.json", "apparence.json"].filter((f) => fs.existsSync(f))) fs.copyFileSync(f, path.join(out, f));
+for (const f of ["style.css", "app.js", "contenu.json", "apparence.json", "atelier.html"].filter((f) => fs.existsSync(f))) fs.copyFileSync(f, path.join(out, f));
 if (fs.existsSync("images")) fs.cpSync("images", path.join(out, "images"), { recursive: true });
 if (base !== "/") {
   fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);

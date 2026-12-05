@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier · essayer l'apparence du site</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+  /* Page cachée (pas dans le menu, pas sur Google) : on essaie les réglages, rien n'est enregistré. */
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f1416;color:#eef2f2;display:grid;grid-template-columns:360px 1fr;height:100vh}
+  aside{overflow-y:auto;padding:18px 18px 28px;border-right:1px solid #2a3437;background:#151c1e}
+  h1{font-size:1.25rem;margin:0 0 4px}
+  .aide{color:#a7b4b5;font-size:.88rem;margin:0 0 16px}
+  .champ{margin-bottom:14px}
+  .champ > label,.champ > span{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+  select,input[type=text]{width:100%;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #39474a;background:#0f1416;color:inherit}
+  .couleur{display:flex;gap:8px;align-items:center}
+  .couleur input[type=color]{width:46px;height:38px;padding:0;border:1px solid #39474a;border-radius:8px;background:none;cursor:pointer;flex:none}
+  .case{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.9rem}
+  .case input{width:20px;height:20px}
+  button{font:inherit;font-weight:600;padding:9px 14px;border-radius:8px;border:0;cursor:pointer}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+  .principal{background:#ee6a1f;color:#06191b}
+  .second{background:#263235;color:#eef2f2}
+  .recap{background:#0f1416;border:1px solid #2a3437;border-radius:10px;padding:12px}
+  .recap h2{font-size:1rem;margin:0 0 4px}
+  .recap ol{margin:8px 0 10px;padding-left:20px}
+  .recap li{margin-bottom:6px}
+  .recap li b{color:#ffb98f}
+  .recap .rien{color:#a7b4b5;margin:6px 0}
+  .ok{color:#7be0a0;font-size:.85rem;margin-left:6px}
+  main{position:relative;min-width:0}
+  iframe{border:0;width:100%;height:100%;display:block;background:#06191b}
+  .taille{position:absolute;bottom:14px;right:14px;display:flex;gap:6px;z-index:2}
+  .taille button{padding:6px 10px;font-size:.8rem;background:rgba(15,20,22,.85);color:#eef2f2;border:1px solid #39474a}
+  .taille button[aria-pressed=true]{background:#ee6a1f;color:#06191b;border-color:#ee6a1f}
+  main.mobile{display:grid;place-items:center;background:#0b0f10}
+  main.mobile iframe{width:390px;height:min(844px,96%);border:2px solid #39474a;border-radius:18px}
+  @media (max-width:860px){
+    body{grid-template-columns:1fr;grid-template-rows:52vh 1fr;height:100svh}
+    main{grid-row:1}
+    aside{grid-row:2;border-right:0;border-top:1px solid #2a3437}
+    .taille{display:none}
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Atelier apparence</h1>
+  <p class="aide">Essaie les réglages ici : le site change tout de suite. Rien n'est enregistré et les visiteurs ne voient rien. Quand ça te plaît, recopie les choix dans Pages CMS (liste en bas).</p>
+  <div id="champs"></div>
+  <div class="actions">
+    <button class="principal" id="rejouer" type="button">▶ Rejouer les animations</button>
+    <button class="second" id="reinit" type="button">Revenir au site en ligne</button>
+  </div>
+  <div class="recap">
+    <h2>À recopier dans Pages CMS</h2>
+    <div class="aide" style="margin:0">Rubrique « Apparence du site (couleurs, polices, animations) », puis « Save ».</div>
+    <div id="recap"></div>
+    <button class="second" id="copier" type="button">Copier la liste</button><span class="ok" id="copie" hidden>Copié !</span>
+  </div>
+</aside>
+<main id="cadre">
+  <div class="taille"><button type="button" data-taille="ordi" aria-pressed="true">Ordinateur</button><button type="button" data-taille="mobile" aria-pressed="false">Téléphone</button></div>
+  <iframe id="site" src="./" title="Aperçu du site"></iframe>
+</main>
+<script>
+// Mêmes champs, mêmes libellés et mêmes choix que la rubrique « Apparence » de .pages.yml (à garder identiques).
+var CHAMPS = [
+  { name: "couleur_fond", label: "Couleur du fond", type: "couleur" },
+  { name: "couleur_accent", label: "Couleur principale (boutons, titres colorés)", type: "couleur" },
+  { name: "couleur_petrole", label: "Couleur secondaire (bandeau final)", type: "couleur" },
+  { name: "couleur_texte", label: "Couleur du texte", type: "couleur" },
+  { name: "police_titres", label: "Police des titres", type: "choix", values: [
+    ["Barlow Condensed", "Barlow Condensed (actuelle, étroite et sportive)"], ["Oswald", "Oswald (étroite, classique)"],
+    ["Bebas Neue", "Bebas Neue (très haute, style affiche)"], ["Anton", "Anton (très grasse, impact)"], ["Teko", "Teko (carrée, technique)"],
+    ["Big Shoulders Display", "Big Shoulders Display (industrielle)"], ["Archivo Black", "Archivo Black (large et grasse)"], ["Montserrat", "Montserrat (ronde, moderne)"]] },
+  { name: "police_texte", label: "Police du texte", type: "choix", values: [
+    ["Barlow", "Barlow (actuelle)"], ["Inter", "Inter"], ["Montserrat", "Montserrat"], ["Poppins", "Poppins"], ["Roboto", "Roboto"], ["Open Sans", "Open Sans"], ["Lato", "Lato"]] },
+  { name: "taille_titres", label: "Taille des titres", type: "choix", values: [
+    ["petite", "Plus petits"], ["normale", "Normale (actuelle)"], ["grande", "Plus grands"], ["tres-grande", "Très grands"]] },
+  { name: "animation_sections", label: "Apparition des blocs quand on fait défiler la page", type: "choix", values: [
+    ["glisse", "Glissement vers le haut (actuel)"], ["fondu", "Fondu"], ["fondu-glisse", "Fondu + glissement vers le haut"],
+    ["cote", "Glissement depuis la gauche"], ["zoom", "Zoom"], ["aucune", "Aucune animation"]] },
+  { name: "transition_diaporama", label: "Passage d'une vidéo / photo à l'autre (accueil)", type: "choix", values: [
+    ["fondu", "Fondu (actuel)"], ["glisse", "Glissement de côté (slide)"], ["glisse-haut", "Glissement vers le haut"], ["zoom", "Zoom"], ["net", "Coupure nette (sans effet)"]] },
+  { name: "zoom_photos", label: "Zoom lent sur les photos de l'accueil", type: "case" },
+  { name: "vitesse", label: "Vitesse des animations", type: "choix", values: [["lente", "Lente"], ["normale", "Normale (actuelle)"], ["rapide", "Rapide"]] }
+];
+var DEFAUT = { couleur_fond: "#06191b", couleur_accent: "#ee6a1f", couleur_petrole: "#0b666c", couleur_texte: "#f2f6f5",
+  police_titres: "Barlow Condensed", police_texte: "Barlow", taille_titres: "normale", animation_sections: "glisse",
+  transition_diaporama: "fondu", zoom_photos: true, vitesse: "normale" };
+var enLigne = {}, actuel = {}, pret = false;
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+var hex = function (v) {
+  var m = String(v || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  return m ? "#" + (m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1]).toLowerCase() : "";
+};
+
+function construire() {
+  $("champs").innerHTML = CHAMPS.map(function (c) {
+    var id = "f-" + c.name;
+    if (c.type === "couleur") return '<div class="champ"><label for="' + id + '-t">' + esc(c.label) + '</label><div class="couleur">' +
+      '<input type="color" id="' + id + '" data-champ="' + c.name + '" aria-label="' + esc(c.label) + '">' +
+      '<input type="text" id="' + id + '-t" data-champ="' + c.name + '" maxlength="7" spellcheck="false"></div></div>';
+    if (c.type === "case") return '<div class="champ"><label class="case"><input type="checkbox" id="' + id + '" data-champ="' + c.name + '">' + esc(c.label) + "</label></div>";
+    return '<div class="champ"><label for="' + id + '">' + esc(c.label) + '</label><select id="' + id + '" data-champ="' + c.name + '">' +
+      c.values.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + "</option>"; }).join("") + "</select></div>";
+  }).join("");
+  $("champs").addEventListener("input", function (e) {
+    var el = e.target, k = el.getAttribute("data-champ");
+    if (!k) return;
+    if (el.type === "checkbox") actuel[k] = el.checked;
+    else if (el.type === "color") { actuel[k] = el.value; $("f-" + k + "-t").value = el.value; }
+    else if (el.type === "text") { var h = hex(el.value); if (!h) return; actuel[k] = h; $("f-" + k).value = h; }
+    else actuel[k] = el.value;
+    appliquer(/animation|diaporama|vitesse|zoom/.test(k));
+  });
+}
+
+function remplir() {
+  CHAMPS.forEach(function (c) {
+    var v = actuel[c.name], el = $("f-" + c.name);
+    if (c.type === "couleur") { el.value = v; $("f-" + c.name + "-t").value = v; }
+    else if (c.type === "case") el.checked = v !== false;
+    else el.value = v;
+  });
+}
+
+function nomChoix(c, v) {
+  if (c.type === "couleur") return v;
+  if (c.type === "case") return v === false ? "décoché" : "coché";
+  var t = c.values.filter(function (x) { return x[0] === v; })[0];
+  return t ? t[1] : v;
+}
+
+function recap() {
+  var diff = CHAMPS.filter(function (c) { return actuel[c.name] !== enLigne[c.name]; });
+  $("recap").innerHTML = diff.length
+    ? "<ol>" + diff.map(function (c) { return "<li>" + esc(c.label) + " : <b>" + esc(nomChoix(c, actuel[c.name])) + "</b></li>"; }).join("") + "</ol>"
+    : '<p class="rien">Aucun changement pour l\'instant : c\'est le site tel qu\'il est en ligne.</p>';
+  $("copier").hidden = !diff.length;
+  return diff.map(function (c) { return c.label + " : " + nomChoix(c, actuel[c.name]); }).join("\n");
+}
+
+function appliquer(rejouer) {
+  if (!pret) return;
+  recap();
+  var w = $("site").contentWindow;
+  if (w && w.SIMPLY) { w.SIMPLY.apparence(actuel); if (rejouer) w.SIMPLY.rejouer(); }
+}
+
+$("site").addEventListener("load", function () {
+  var essais = 0, t = setInterval(function () {
+    var w = $("site").contentWindow;
+    if ((w && w.SIMPLY) || ++essais > 40) { clearInterval(t); appliquer(false); }
+  }, 100);
+});
+$("rejouer").addEventListener("click", function () { var w = $("site").contentWindow; if (w && w.SIMPLY) w.SIMPLY.rejouer(); });
+$("reinit").addEventListener("click", function () { actuel = Object.assign({}, enLigne); remplir(); appliquer(true); });
+$("copier").addEventListener("click", function () {
+  var txt = "Apparence du site\n" + recap();
+  var fini = function () { $("copie").hidden = false; setTimeout(function () { $("copie").hidden = true; }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(fini, function () { prompt("Copie ce texte :", txt); });
+  else prompt("Copie ce texte :", txt);
+});
+document.querySelectorAll(".taille button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll(".taille button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    $("cadre").classList.toggle("mobile", b.getAttribute("data-taille") === "mobile");
+  });
+});
+
+construire();
+fetch("apparence.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (a) {
+  CHAMPS.forEach(function (c) {
+    var v = a[c.name];
+    if (c.type === "couleur") v = hex(v) || DEFAUT[c.name];
+    else if (c.type === "case") v = v !== false;
+    else if (!c.values.some(function (x) { return x[0] === v; })) v = DEFAUT[c.name];
+    enLigne[c.name] = v;
+  });
+  actuel = Object.assign({}, enLigne); pret = true;
+  remplir(); appliquer(false);
+});
+</script>
+</body>
+</html>

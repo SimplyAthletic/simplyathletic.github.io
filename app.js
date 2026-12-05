@@ -129,7 +129,7 @@
   }
 
   function render(c) {
-    appliquerApparence(c.apparence);
+    appliquerApparence(window.__apercu || c.apparence); // __apercu : réglages essayés dans atelier.html
     document.querySelectorAll("[data-nom]").forEach(function (el) { el.textContent = c.nom || "Simply"; });
     setHtml("accroche", t(c.accroche));
     setHtml("slogan", t(c.slogan));
@@ -295,6 +295,7 @@
     };
     setHtml("stage-cap", cap(slides[0]));
     ajusterNom();
+    window.__derniereScene = [slides, cap];
     lancerScene(slides, cap);
   }
 
@@ -365,6 +366,17 @@
     var g = $("liste-galerie"); if (!g) return;
     g.scrollBy({ left: (b.id === "gal-next" ? 1 : -1) * g.clientWidth * 0.8, behavior: "smooth" });
   });
+
+  // Pour la page atelier.html (aperçu instantané des réglages d'apparence)
+  window.SIMPLY = {
+    apparence: function (a) { window.__apercu = a; appliquerApparence(a); ajusterNom(); },
+    rejouer: function () {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      animer();
+      if (window.__derniereScene) lancerScene(window.__derniereScene[0], window.__derniereScene[1]);
+    }
+  };
 
   if (window.SIMPLY_CONTENU) { render(window.SIMPLY_CONTENU); return; }
   var lire = function (f) { return fetch(f, { cache: "no-cache" }).then(function (r) { return r.json(); }); };
