@@ -21,6 +21,9 @@ const nom = c.nom || "Simply";
 const desc = `${nom}, box de CrossFit et HYROX à Jarry, Baie-Mahault (Guadeloupe). Yoga, mobilité, renfo gym et Tabata. Cours coachés pour tous les niveaux, réservation sur RESAWOD.`;
 const setMeta = (sel, attr, val) => { const m = d.querySelector(sel); if (m) m.setAttribute(attr, val); };
 setMeta('meta[name="description"]', "content", desc);
+const titre = `${nom} · CrossFit & HYROX à Jarry, Baie-Mahault (Guadeloupe)`;
+d.title = titre;
+setMeta('meta[property="og:title"]', "content", titre);
 const head = d.head;
 const add = (tag, attrs) => { const el = d.createElement(tag); for (const k in attrs) el.setAttribute(k, attrs[k]); head.appendChild(el); return el; };
 if (base !== "/") {
@@ -30,16 +33,25 @@ if (base !== "/") {
 }
 add("meta", { property: "og:type", content: "website" });
 add("meta", { property: "og:locale", content: "fr_FR" });
+add("meta", { property: "og:site_name", content: nom });
+add("meta", { name: "twitter:card", content: "summary_large_image" });
+// Code de vérification Google Search Console (champ du formulaire) : on accepte le code seul ou la balise entière.
+const gv = String(c.google_verification || "").trim();
+const gvCode = (gv.match(/content=["']([^"']+)["']/) || [null, gv])[1].trim();
+if (gvCode && !/compl|confirm/i.test(gvCode)) add("meta", { name: "google-site-verification", content: gvCode });
 
 const ld = {
   "@context": "https://schema.org",
   "@type": "ExerciseGym",
   name: nom,
+  alternateName: "Simply",
   description: desc,
   url: base !== "/" ? base : undefined,
-  telephone: /compl|confirm/i.test(c.telephone || "") ? undefined : c.telephone,
+  telephone: /compl|confirm/i.test(c.telephone || "") || !c.telephone ? undefined : "+590 " + c.telephone.replace(/\D/g, "").replace(/^0/, "").replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4"),
+  logo: base !== "/" ? base + "images/logo.png" : undefined,
+  areaServed: "Guadeloupe",
   address: { "@type": "PostalAddress", streetAddress: "Village de Jarry", postalCode: "97122", addressLocality: "Baie-Mahault", addressRegion: "Guadeloupe", addressCountry: "FR" },
-  sameAs: [c.instagram, c.facebook].filter(Boolean),
+  sameAs: [c.instagram, c.facebook, "https://social.resawod.com/fr/box/simply-athletic/info"].filter(Boolean),
   image: c.photo_accueil && base !== "/" ? base + c.photo_accueil.replace(/^\//, "") : undefined,
 };
 const s = d.createElement("script");
