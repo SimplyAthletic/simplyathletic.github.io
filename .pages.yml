@@ -176,6 +176,10 @@ content:
       - { name: email, label: E-mail, type: string }
       - { name: instagram, label: Lien Instagram, type: string }
       - { name: facebook, label: Lien Facebook, type: string }
+      - name: google_verification
+        label: Code de vérification Google Search Console
+        description: "Colle ici le code (ou la balise entière) donné par Google Search Console, méthode « Balise HTML ». Ne pas effacer ensuite, sinon Google perd la vérification."
+        type: string
 
   - name: apparence
     label: Apparence du site (couleurs, polices, animations)
